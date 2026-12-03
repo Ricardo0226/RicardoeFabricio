@@ -2,12 +2,17 @@ import os
 import re
 from datetime import datetime
 from functools import wraps
+from urllib.parse import quote_plus
 
+from dotenv import load_dotenv
 from flask import Flask, flash, jsonify, redirect, render_template, request, session, url_for
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.pool import NullPool
 
 from database import db
+
+load_dotenv()
 
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 ADMIN_ROLES = {"leader", "admin"}
@@ -108,12 +113,34 @@ def event_form_data(form):
     }, errors
 
 
+def database_configuration():
+    database_url = os.environ.get("DATABASE_URL")
+    if database_url:
+        uri = database_url
+    elif os.environ.get("CURRENT_DATABASE", "sqlite").lower() == "postgresql":
+        username = os.environ.get("DB_USERNAME", "")
+        password = quote_plus(os.environ.get("DB_PASSWORD", ""))
+        host = os.environ.get("DB_HOST", "")
+        port = os.environ.get("DB_PORT", "6543")
+        name = os.environ.get("DB_NAME", "postgres")
+        uri = f"postgresql+psycopg2://{username}:{password}@{host}:{port}/{name}?sslmode=require"
+    else:
+        uri = "sqlite:///classsync.db"
+
+    engine_options = {}
+    if uri.startswith("postgresql"):
+        engine_options["poolclass"] = NullPool
+    return uri, engine_options
+
+
 def create_app(test_config=None):
+    database_uri, engine_options = database_configuration()
     app = Flask(__name__)
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("SECRET_KEY", "sprint-1-base-key"),
-        SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", "sqlite:///classsync.db"),
+        SQLALCHEMY_DATABASE_URI=database_uri,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        SQLALCHEMY_ENGINE_OPTIONS=engine_options,
     )
     if test_config:
         app.config.update(test_config)

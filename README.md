@@ -68,6 +68,12 @@ python app.py
 
 Não há usuários de demonstração criados automaticamente. Os testes criam dados temporários, incluindo usuários com os papéis `student`, `leader` e `admin`. Em uma instalação real, o primeiro usuário pode ser cadastrado pela tela `/register` e recebe o papel `student`; a promoção para líder ou administrador deve ser feita por uma operação administrativa controlada.
 
+### Publicação com Supabase e Vercel
+
+Para a publicação, defina `CURRENT_DATABASE=postgresql` e informe as variáveis `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME` e `SECRET_KEY`. Use o Transaction Pooler do Supabase na porta `6543`. O arquivo `.env.example` contém o modelo das variáveis; o arquivo `.env` não deve ser enviado ao GitHub.
+
+O projeto possui `pyproject.toml` com o ponto de entrada `app:app`, compatível com o runtime Python da Vercel. Depois de configurar as variáveis de ambiente no projeto da Vercel, a inicialização da aplicação cria as tabelas ausentes no banco configurado.
+
 ## Decisões e limitações conhecidas
 
 - A autenticação usa sessão Flask e senhas armazenadas como hash Werkzeug; a aplicação não expõe a senha na sessão.
