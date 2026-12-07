@@ -30,30 +30,26 @@ Registrar a validação do ClassSync após o deploy, usando a URL pública e o P
 
 
 
-| Área | Verificação | Resultado | Evidência |
-
-|---|---|---|---|
-
-| Página inicial | A URL pública responde sem erro | Pendente | — |
-
-| Interface | CSS, calendário e JavaScript carregam corretamente | Pendente | — |
-
-| Cadastro | Usuário estudante pode ser cadastrado | Pendente | — |
-
-| Autenticação | Login e logout funcionam | Pendente | — |
-
-| Autorização | Visitante e estudante não acessam `/admin` | Pendente | — |
-
-| Autorização | Líder e administrador acessam as funções permitidas | Pendente | — |
-
-| Eventos | Criar, consultar, editar e excluir eventos | Pendente | — |
-
-| Persistência | Dados permanecem após recarregar a aplicação | Pendente | — |
-
-| Banco | Registros são persistidos no PostgreSQL | Pendente | — |
-
-| Erros | Respostas 404 e 500 não expõem detalhes internos | Pendente | — |
-
+- [ ] Página inicial responde sem erro na URL pública.
+- [ ] 
+- [ ] CSS, calendário e JavaScript carregam corretamente.
+- [ ] 
+- [ ] Usuário estudante pode ser cadastrado.
+- [ ] 
+- [ ] Login e logout funcionam.
+- [ ] 
+- [ ] Visitante e estudante não acessam `/admin`.
+- [ ] 
+- [ ] Líder e administrador acessam as funções permitidas.
+- [ ] 
+- [ ] Eventos podem ser criados, consultados, editados e excluídos.
+- [ ] 
+- [ ] Dados permanecem após recarregar a aplicação.
+- [ ] 
+- [ ] Registros são persistidos no PostgreSQL.
+- [ ] 
+- [ ] Respostas 404 e 500 não expõem detalhes internos.
+- [ ] 
 
 
 ## Registro da execução
@@ -72,11 +68,17 @@ Registrar a validação do ClassSync após o deploy, usando a URL pública e o P
 - 
 
 
-## Observações
+Os resultados e links de evidência devem ser preenchidos somente após a execução real dos testes na aplicação publicada.
 
 
 
-Este arquivo é um roteiro de validação. Os resultados e links de evidência devem ser preenchidos somente após a execução real dos testes na aplicação publicada.
+
+
+
+
+
+
+
 
 
 
