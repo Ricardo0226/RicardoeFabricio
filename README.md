@@ -68,6 +68,16 @@ python app.py
 
 Não há usuários de demonstração criados automaticamente. Os testes criam dados temporários, incluindo usuários com os papéis `student`, `leader` e `admin`. Em uma instalação real, o primeiro usuário pode ser cadastrado pela tela `/register` e recebe o papel `student`; a promoção para líder ou administrador deve ser feita por uma operação administrativa controlada.
 
+### Dados de demonstração
+
+O comando abaixo cria ou atualiza de forma idempotente as turmas ativas `INFO4V` e `INFO3M` e um evento de apresentação para cada uma. Ele usa a configuração de banco já definida por `DATABASE_URL` ou pelas variáveis do Supabase e não contém credenciais.
+
+```bash
+python seed_demo_data.py
+```
+
+O comando pode ser executado novamente sem duplicar as turmas ou os eventos. Após a execução, confirme `INFO4V` e `INFO3M` no banco e consulte `GET /api/events` para validar os vínculos.
+
 ### Publicação com Supabase e Vercel
 
 Para a publicação, defina `CURRENT_DATABASE=postgresql` e informe as variáveis `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME` e `SECRET_KEY`. Use o Transaction Pooler do Supabase na porta `6543`. O arquivo `.env.example` contém o modelo das variáveis; o arquivo `.env` não deve ser enviado ao GitHub.
