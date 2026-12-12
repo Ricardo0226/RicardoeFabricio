@@ -78,6 +78,18 @@ python seed_demo_data.py
 
 O comando pode ser executado novamente sem duplicar as turmas ou os eventos. Após a execução, confirme `INFO4V` e `INFO3M` no banco e consulte `GET /api/events` para validar os vínculos.
 
+### Contas de apresentação
+
+O cadastro público em `/register` cria uma conta `student` e associa a primeira turma ativa disponível. Para criar ou promover a conta `admin`, execute o comando abaixo em um ambiente controlado com as variáveis do banco já configuradas:
+
+```bash
+python create_admin.py
+```
+
+O comando solicita nome, e-mail e senha sem colocar a senha nos argumentos ou no histórico do shell. Ele cria uma conta nova ou promove a conta existente informada para `admin`, sempre armazenando somente o hash da senha. Não coloque credenciais no GitHub, no README ou em arquivos `.env` versionados.
+
+Depois de configurar as contas, valide o acesso: `student` deve consultar o calendário e receber bloqueio ao acessar `/admin`; `admin` deve acessar `/admin` e criar, editar e excluir eventos.
+
 ### Publicação com Supabase e Vercel
 
 Para a publicação, defina `CURRENT_DATABASE=postgresql` e informe as variáveis `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME` e `SECRET_KEY`. Use o Transaction Pooler do Supabase na porta `6543`. O arquivo `.env.example` contém o modelo das variáveis; o arquivo `.env` não deve ser enviado ao GitHub.
